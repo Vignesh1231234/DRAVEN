@@ -28,6 +28,12 @@ rust/target/
 
 # C++
 cpp/build/
+cpp/build-llama/
+cpp/vendor/
+
+# Models (keep Modelfile, ignore binaries and extracted libraries)
+models/*.gguf
+models/llama_lib/
 
 # OS
 .DS_Store
