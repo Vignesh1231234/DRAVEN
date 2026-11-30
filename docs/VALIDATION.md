@@ -27,11 +27,13 @@ Recorded on the development machine (Windows 11 Pro, Ryzen 5 7600X 6C/12T,
 
 ## Environment limitations (honest)
 - No usable CUDA compute device (GT 710, 2 GB) — CPU inference only.
+- **Application-control policy:** on some Windows machines, native DLLs
+  (e.g. `llama.dll`) and newly compiled executables can be blocked (WinError
+  4551). DRAVEN no longer crashes: it reports the issue and falls back. Real
+  llama.cpp inference is available when the library is allowed, or via the
+  self-built `llama-cli`/`llama-completion` backend, or via optional cloud.
 - Ollama daemon was present but its manifest catalog did not expose models
-  during validation (CLI wrote to `manifests-v2` while the daemon read
-  `manifests`). The llama.cpp backend was used as the working real path;
-  the Ollama backend remains implemented and activates automatically when a
-  daemon exposes models.
+  during validation; the llama.cpp backend is the working local path.
 - Rust neural core source compiles conceptually; a full build on this machine
   requires Visual Studio Build Tools (MSVC linker), which could not be
   installed without elevation. Unit tests are included for this layer.
