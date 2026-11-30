@@ -1,0 +1,33 @@
+[project]
+name = "draven"
+version = "0.1.0"
+description = "DRAVEN — Beyond Intelligence. Local-first autonomous AI platform."
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "psutil>=5.9",
+  "cryptography>=42",
+  "networkx>=3.3",
+  "numpy>=1.26",
+  "Pillow>=10",
+  "PyMuPDF>=1.23",
+  "pypdf>=4",
+  "beautifulsoup4>=4.12",
+]
+
+[project.optional-dependencies]
+llama = ["llama-cpp-python>=0.2.80"]
+dev = ["pytest>=8", "ruff>=0.4"]
+
+[project.scripts]
+draven = "draven.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["draven", "draven.inference", "draven.memory", "draven.tools", "draven.agents"]

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <rect width="900" height="300" fill="#07060a"/>
+  <text x="40" y="50" fill="#ffffff" font-family="Segoe UI" font-size="24" font-weight="600">IMPLEMENTATION STATUS</text>
+  <text x="40" y="74" fill="#8b879a" font-family="Consolas" font-size="12">measured against working code, not promises</text>
+  <g font-family="Consolas" font-size="13">
+    <!-- Python -->
+    <text x="40" y="118" fill="#b06bff">PYTHON COGNITIVE ENGINE</text>
+    <rect x="300" y="106" width="420" height="14" fill="#1a1722" rx="3"/>
+    <rect x="300" y="106" width="420" height="14" fill="#b06bff" rx="3">
+      <animate attributeName="width" values="0;420" dur="1.6s" fill="freeze"/>
+    </rect>
+    <text x="740" y="118" fill="#53f0c8">100%</text>
+    <!-- TS -->
+    <text x="40" y="158" fill="#7ad7ff">TYPESCRIPT APPLICATION</text>
+    <rect x="300" y="146" width="420" height="14" fill="#1a1722" rx="3"/>
+    <rect x="300" y="146" width="420" height="14" fill="#7ad7ff" rx="3">
+      <animate attributeName="width" values="0;420" dur="2s" fill="freeze"/>
+    </rect>
+    <text x="740" y="158" fill="#53f0c8">100%</text>
+    <!-- C++ -->
+    <text x="40" y="198" fill="#ff3b5c">C++ INFERENCE PRIMITIVES</text>
+    <rect x="300" y="186" width="420" height="14" fill="#1a1722" rx="3"/>
+    <rect x="300" y="186" width="420" height="14" fill="#ff3b5c" rx="3">
+      <animate attributeName="width" values="0;420" dur="2.4s" fill="freeze"/>
+    </rect>
+    <text x="740" y="198" fill="#53f0c8">100%</text>
+    <!-- Rust -->
+    <text x="40" y="238" fill="#ffa45c">RUST NEURAL CORE</text>
+    <rect x="300" y="226" width="420" height="14" fill="#1a1722" rx="3"/>
+    <rect x="300" y="226" width="336" height="14" fill="#ffa45c" rx="3">
+      <animate attributeName="width" values="0;336" dur="2.8s" fill="freeze"/>
+    </rect>
+    <text x="740" y="238" fill="#ffb85c">source + tests; needs MSVC linker</text>
+    <!-- Model lab -->
+    <text x="40" y="278" fill="#5d596b">MODEL DEVELOPMENT LAB</text>
+    <rect x="300" y="266" width="420" height="14" fill="#1a1722" rx="3"/>
+    <rect x="300" y="266" width="84" height="14" fill="#5d596b" rx="3">
+      <animate attributeName="width" values="0;84" dur="3.2s" fill="freeze"/>
+    </rect>
+    <text x="740" y="278" fill="#8b879a">planned — not claimed</text>
+  </g>
+</svg>

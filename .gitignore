@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+
+# Node
+node_modules/
+app/dist/
+app/.vite/
+*.tsbuildinfo
+
+# Models & data (never commit weights or private memory)
+models/*.gguf
+models/*.bin
+data/
+*.db
+*.sqlite
+*.key
+
+# Rust
+rust/target/
+
+# C++
+cpp/build/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <defs>
+    <clipPath id="clip"><rect x="30" y="30" width="840" height="240" rx="6"/></clipPath>
+  </defs>
+  <rect width="900" height="300" fill="#07060a"/>
+  <rect x="30" y="30" width="840" height="240" rx="6" fill="#0d0b14" stroke="#2a2733"/>
+  <g clip-path="url(#clip)" font-family="Consolas, monospace" font-size="14">
+    <circle cx="52" cy="52" r="5" fill="#ff3b5c"/>
+    <circle cx="70" cy="52" r="5" fill="#b06bff"/>
+    <circle cx="88" cy="52" r="5" fill="#53f0c8"/>
+    <text x="110" y="57" fill="#5d596b">draven — cognitive engine — local</text>
+
+    <text x="52" y="100" fill="#b06bff">$</text>
+    <text x="70" y="100" fill="#e8e6f0">draven chat "explain adaptive routing" --division prime</text>
+
+    <text x="52" y="136" fill="#7ad7ff">[status]</text>
+    <text x="120" y="136" fill="#8b879a">Division: DRAVEN PRIME · backend: llama.cpp · memory: 4 recalled</text>
+
+    <text x="52" y="168" fill="#ff3b5c">[tool]</text>
+    <text x="120" y="168" fill="#8b879a">web_search("adaptive model routing evidence")</text>
+
+    <text x="52" y="200" fill="#53f0c8">[verify]</text>
+    <text x="120" y="200" fill="#8b879a">arithmetic re-check: pass · model critique: pass</text>
+
+    <text x="52" y="236" fill="#b06bff">›</text>
+    <text x="70" y="236" fill="#e8e6f0">Routing selects the cheapest model that meets the task budget.</text>
+    <rect x="70" y="248" width="9" height="2" fill="#b06bff">
+      <animate attributeName="opacity" values="1;0;1" dur=".9s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

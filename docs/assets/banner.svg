@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <radialGradient id="a" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b06bff" stop-opacity=".55"/>
+      <stop offset="60%" stop-color="#3a1a66" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#07060a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cbc4dd"/>
+      <stop offset="100%" stop-color="#7d748f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="#07060a"/>
+  <g opacity=".5">
+    <circle cx="860" cy="160" r="170" fill="url(#a)">
+      <animate attributeName="r" values="150;180;150" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".4;.8;.4" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <g fill="none" stroke="#b06bff" stroke-width="1" opacity=".5">
+      <ellipse cx="860" cy="160" rx="120" ry="46">
+        <animateTransform attributeName="transform" type="rotate" from="0 860 160" to="360 860 160" dur="16s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="860" cy="160" rx="120" ry="46" transform="rotate(60 860 160)">
+        <animateTransform attributeName="transform" type="rotate" from="60 860 160" to="420 860 160" dur="20s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="860" cy="160" rx="120" ry="46" transform="rotate(120 860 160)">
+        <animateTransform attributeName="transform" type="rotate" from="120 860 160" to="480 860 160" dur="24s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+    <circle cx="860" cy="160" r="58" fill="none" stroke="#ff3b5c" stroke-width="1.5" opacity=".7">
+      <animate attributeName="r" values="54;62;54" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <text x="70" y="140" fill="url(#t)" font-family="Segoe UI, sans-serif" font-size="86" font-weight="600" letter-spacing="-4">DRAVEN</text>
+  <text x="72" y="190" fill="#b06bff" font-family="Consolas, monospace" font-size="19" letter-spacing="9">
+    BEYOND INTELLIGENCE
+    <animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/>
+  </text>
+  <text x="72" y="248" fill="#8b879a" font-family="Segoe UI, sans-serif" font-size="17">Local-first · Autonomous · Private · Open-source</text>
+  <rect x="70" y="278" width="220" height="2" fill="#ff3b5c" opacity=".8">
+    <animate attributeName="width" values="40;220;40" dur="5s" repeatCount="indefinite"/>
+  </rect>
+</svg>

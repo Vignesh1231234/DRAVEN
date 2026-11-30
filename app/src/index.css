@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --obsidian: #07060a;
+  --panel: #0d0b14;
+  --violet: #b06bff;
+  --crimson: #ff3b5c;
+  --holo: #7ad7ff;
+  --text: #e8e6f0;
+  --muted: #8b879a;
+  --line: #2a2733;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--obsidian);
+  color: var(--text);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+::selection { background: rgba(176,107,255,.35); color: #fff; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2733; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #4a3a63; }
+
+.font-mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+
+/* Holographic surfaces */
+.holo {
+  background: linear-gradient(160deg, rgba(176,107,255,.07), rgba(122,215,255,.035) 45%, rgba(255,59,92,.04));
+  border: 1px solid rgba(176,107,255,.18);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 24px 60px rgba(0,0,0,.45);
+}
+.holo-strong {
+  border: 1px solid rgba(176,107,255,.35);
+  box-shadow: 0 0 0 1px rgba(176,107,255,.06), 0 0 40px rgba(176,107,255,.12), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.metal-text {
+  background: linear-gradient(180deg, #fff 10%, #cbc4dd 45%, #7d748f 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 32px rgba(176,107,255,.18);
+}
+.violet-glow { text-shadow: 0 0 24px rgba(176,107,255,.6); }
+.crimson-glow { text-shadow: 0 0 20px rgba(255,59,92,.55); }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(176,107,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176,107,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
+}
+
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes pulse-violet {
+  0%,100% { box-shadow: 0 0 0 0 rgba(176,107,255,.35); }
+  50% { box-shadow: 0 0 0 14px rgba(176,107,255,0); }
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(2000%); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.animate-float { animation: float 7s ease-in-out infinite; }
+.animate-reveal { animation: reveal .7s cubic-bezier(.2,.7,.2,1) both; }
+.pulse-dot { animation: pulse-violet 2.4s infinite; }
+.scanline {
+  position: absolute; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176,107,255,.5), transparent);
+  animation: scan 9s linear infinite;
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #8b879a, #fff, #b06bff, #fff, #8b879a);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(176,107,255,.9), rgba(120,50,210,.9));
+  box-shadow: 0 8px 30px rgba(176,107,255,.25), inset 0 1px 0 rgba(255,255,255,.2);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(176,107,255,.4); }
+.btn-ghost {
+  border: 1px solid rgba(176,107,255,.28);
+  transition: background .2s ease, border-color .2s ease;
+}
+.btn-ghost:hover { background: rgba(176,107,255,.1); border-color: rgba(176,107,255,.6); }
+
+.tab-active {
+  background: rgba(176,107,255,.12);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--violet);
+}
+
+.token-flash { animation: tokenflash .3s ease; }
+@keyframes tokenflash { from { color: var(--violet); } to { color: inherit; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+.low-performance .scanline,
+.low-performance .noise::after { display: none !important; }

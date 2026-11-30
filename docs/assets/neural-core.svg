@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b06bff" stop-opacity=".5"/>
+      <stop offset="70%" stop-color="#b06bff" stop-opacity=".05"/>
+      <stop offset="100%" stop-color="#07060a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#7d748f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="340" fill="#07060a"/>
+  <g transform="translate(200,170)">
+    <circle r="150" fill="url(#glow)">
+      <animate attributeName="r" values="120;160;120" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <g fill="none" stroke-width="1.4">
+      <circle r="92" stroke="#b06bff" opacity=".85">
+        <animate attributeName="r" values="86;98;86" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".5;.95;.5" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <ellipse rx="112" ry="40" stroke="#7ad7ff" opacity=".55">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="112" ry="40" stroke="#ff3b5c" opacity=".45">
+        <animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="17s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="112" ry="40" stroke="#b06bff" opacity=".4">
+        <animateTransform attributeName="transform" type="rotate" from="120" to="480" dur="22s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+    <circle r="58" fill="#0d0b14" stroke="#b06bff" stroke-width="1.5"/>
+    <circle r="44" fill="none" stroke="#ff3b5c" stroke-width="1" opacity=".7">
+      <animate attributeName="r" values="40;52;40" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="0" y="7" fill="url(#metal)" font-size="20" font-family="Segoe UI" text-anchor="middle" letter-spacing="3">DRAVEN</text>
+  </g>
+  <g font-family="Consolas, monospace" font-size="13">
+    <text x="390" y="70" fill="#b06bff">RUNTIME STATE MACHINE</text>
+    <g fill="#8b879a">
+      <text x="390" y="104">idle</text><text x="390" y="132">listening</text>
+      <text x="390" y="160">generating</text><text x="390" y="188">researching</text>
+      <text x="390" y="216">executing</text><text x="390" y="244">verifying</text>
+      <text x="390" y="272">complete</text>
+    </g>
+    <g fill="#ff3b5c">
+      <text x="390" y="104"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0" dur="8s" repeatCount="indefinite">●</animate></text>
+      <text x="390" y="132"><animate attributeName="opacity" values="0;1;0;0;0;0;0;0" dur="8s" repeatCount="indefinite">●</animate></text>
+      <text x="390" y="160"><animate attributeName="opacity" values="0;0;1;0;0;0;0;0" dur="8s" repeatCount="indefinite">●</animate></text>
+      <text x="390" y="188"><animate attributeName="opacity" values="0;0;0;1;0;0;0;0" dur="8s" repeatCount="indefinite">●</animate></text>
+      <text x="390" y="216"><animate attributeName="opacity" values="0;0;0;0;1;0;0;0" dur="8s" repeatCount="indefinite">●</animate></text>
+      <text x="390" y="244"><animate attributeName="opacity" values="0;0;0;0;0;1;0;0" dur="8s" repeatCount="indefinite">●</animate></text>
+      <text x="390" y="272"><animate attributeName="opacity" values="0;0;0;0;0;0;1;0" dur="8s" repeatCount="indefinite">●</animate></text>
+    </g>
+    <rect x="560" y="96" width="280" height="180" fill="none" stroke="#2a2733"/>
+    <text x="574" y="120" fill="#7ad7ff">// genuine runtime telemetry</text>
+    <text x="574" y="146" fill="#5d596b">backend    llama.cpp</text>
+    <text x="574" y="168" fill="#5d596b">model      qwen2.5-0.5b</text>
+    <text x="574" y="190" fill="#5d596b">tokens/s   ~55 (measured)</text>
+    <text x="574" y="212" fill="#5d596b">privacy    local-first</text>
+    <text x="574" y="234" fill="#5d596b">limits     none artificial</text>
+    <rect x="574" y="252" width="1" height="16" fill="#b06bff">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

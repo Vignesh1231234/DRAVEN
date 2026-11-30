@@ -1,0 +1,14 @@
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+pydantic>=2.6
+psutil>=5.9
+cryptography>=42
+networkx>=3.3
+numpy>=1.26
+Pillow>=10
+PyMuPDF>=1.23
+pypdf>=4
+beautifulsoup4>=4.12
+# Optional, requires a C/C++ toolchain:
+# llama-cpp-python>=0.2.80
