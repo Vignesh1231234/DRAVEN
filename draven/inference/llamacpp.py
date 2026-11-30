@@ -22,13 +22,28 @@ class LlamaCppBackend(InferenceBackend):
     def __init__(self) -> None:
         self._llama = None
         self._model_path: str | None = None
-        self._available = find_spec("llama_cpp") is not None
+        self._Llama = None
+        self._error: str | None = None
+        self._available = False
+        if find_spec("llama_cpp") is not None:
+            try:
+                from llama_cpp import Llama  # type: ignore
+
+                self._Llama = Llama
+                self._available = True
+            except Exception as exc:
+                # Import can fail when the native DLL is blocked by an OS
+                # application-control policy. Report it instead of crashing.
+                self._error = str(exc)
 
     def info(self) -> BackendInfo:
+        desc = "Local GGUF inference via llama-cpp-python (CPU / optional GPU)."
+        if self._error:
+            desc += f" Unavailable: {self._error[:160]}"
         return BackendInfo(
             name=self.name,
             available=self._available,
-            description="Local GGUF inference via llama-cpp-python (CPU / optional GPU).",
+            description=desc,
             models=self.list_models(),
         )
 
@@ -39,9 +54,8 @@ class LlamaCppBackend(InferenceBackend):
         )
 
     def _load(self, model: str) -> tuple[object | None, str | None]:
-        if not self._available:
+        if not self._available or self._Llama is None:
             return None, None
-        from llama_cpp import Llama  # type: ignore
 
         candidates: list[Path] = []
         if model and Path(model).is_file():
@@ -66,7 +80,7 @@ class LlamaCppBackend(InferenceBackend):
                 pass
             self._llama = None
 
-        self._llama = Llama(
+        self._llama = self._Llama(
             model_path=str(path),
             n_ctx=config.context_length,
             n_threads=max(2, min(12, __import__("os").cpu_count() or 4)),
