@@ -67,6 +67,18 @@ class Config:
         return os.getenv("DRAVEN_OLLAMA_URL", "http://127.0.0.1:11434")
 
     @property
+    def cloud_base_url(self) -> str:
+        return os.getenv("DRAVEN_CLOUD_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+
+    @property
+    def cloud_api_key(self) -> str:
+        return os.getenv("DRAVEN_CLOUD_API_KEY", "")
+
+    @property
+    def cloud_model(self) -> str:
+        return os.getenv("DRAVEN_CLOUD_MODEL", "llama-3.1-8b-instant")
+
+    @property
     def max_tool_rounds(self) -> int:
         return int(os.getenv("DRAVEN_MAX_TOOL_ROUNDS", "8"))
 

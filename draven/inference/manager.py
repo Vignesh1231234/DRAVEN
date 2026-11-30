@@ -1,11 +1,12 @@
 """Inference manager: picks a real backend, streams, and reports availability."""
 from __future__ import annotations
 
-import asyncio
 from typing import AsyncIterator
 
 from .base import BackendInfo, GenerationChunk, GenerationRequest, InferenceBackend
+from .cloud import CloudBackend
 from .deterministic import DeterministicBackend
+from .llama_cli import LlamaCliBackend
 from .llamacpp import LlamaCppBackend
 from .ollama import OllamaBackend
 
@@ -14,6 +15,8 @@ class InferenceManager:
     def __init__(self) -> None:
         self.default_model: str = "auto"
         self.backends: list[InferenceBackend] = [
+            CloudBackend(),
+            LlamaCliBackend(),
             LlamaCppBackend(),
             OllamaBackend(),
             DeterministicBackend(),
@@ -25,11 +28,12 @@ class InferenceManager:
     def preferred(self, model: str | None = None) -> InferenceBackend:
         if model is None:
             model = self.default_model
+        candidates = self.backends[:-1]  # every real backend before deterministic
         if model != "auto":
-            for backend in self.backends[:2]:
+            for backend in candidates:
                 if any(model == m or model in m for m in backend.list_models()):
                     return backend
-        for backend in self.backends[:2]:
+        for backend in candidates:
             if backend.info().available and backend.list_models():
                 return backend
         return self.backends[-1]  # deterministic, always real and honest

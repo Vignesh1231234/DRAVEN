@@ -157,7 +157,18 @@ class DeterministicBackend(InferenceBackend):
                     n //= base
                 return f"= {out or '0'} (base {base})."
 
-        # Anything outside verifiable computation is reported honestly.
+        # Anything outside verifiable computation is reported honestly, but
+        # conversationally rather than as a raw error.
+        greeting = re.fullmatch(r"(hi|hello|hey|yo|good morning|good evening)", low)
+        if greeting:
+            return (
+                "Hello. I'm DRAVEN's deterministic core. A language model is not "
+                "available in this session, so I can't chat freely - but I can do "
+                "real, verifiable work: arithmetic (e.g. 'calculate 2^10 + sqrt(81)'), "
+                "unit conversions ('convert 10 km to miles'), base conversions and "
+                "date/time queries. I can also run tools via '/tool <name> {json}'. "
+                "I won't pretend to be a language model when one isn't loaded."
+            )
         return (
             "[DRAVEN Deterministic Core] No language model is loaded, so I cannot "
             "reliably answer this. This core only performs verifiable computation "
