@@ -302,3 +302,68 @@ Contributions that add real functionality, tests, or honest measurements are wel
 <img src="docs/assets/banner.svg" width="60%" alt="DRAVEN" />
 
 </div>
+
+<!-- readme-detail:start -->
+## 🧩 Detailed project map
+
+<table>
+  <tr>
+    <td width="42%" align="center">
+      <img src="assets/readme-polish-banner.svg" alt="Animated DRAVEN project banner" width="100%">
+    </td>
+    <td width="58%" valign="middle">
+      <h3>DRAVEN</h3>
+      <p><b>GitHub repo:</b> <a href="https://github.com/Vignesh1231234/DRAVEN">Vignesh1231234/DRAVEN</a><br><b>Default branch:</b> <code>main</code></p>
+      <p>This section is generated from <b>real repository contents</b>; no fake screenshots, videos, tests, licenses, or commands are added.</p>
+    </td>
+  </tr>
+</table>
+
+### 🔎 What to inspect first
+
+**README files found**
+- `README.md`
+
+**Source / docs / asset directories found**
+- `app`
+- `docs`
+- `tests`
+- `scripts`
+- `assets`
+
+**Build / project manifests found**
+- `pyproject.toml`
+- `requirements.txt`
+- `Makefile`
+
+**License files found**
+- `LICENSE`
+
+### 🎬 Photos, videos, and animation
+
+**Generated animation**
+- `assets/readme-polish-banner.svg` — GitHub-safe animated SVG banner, with `prefers-reduced-motion` support.
+
+**Real project photos / videos already in the repo** (4 found)
+- `docs/assets/banner.svg`
+- `docs/assets/neural-core.svg`
+- `docs/assets/status.svg`
+- `docs/assets/terminal-demo.svg`
+
+**Rule:** real attached photos/videos are referenced only when present; repos without source media keep a “add real screenshot/recording” note instead of fabricated media.
+
+### 🚀 Review flow
+
+1. Start with this repo's original **README.md** and `docs/`.
+2. Inspect the actual source/manifests listed above.
+3. Use the repo's own documented install / build / test commands; nothing here invents commands.
+4. Check `git diff`, run tests, and review media paths before publishing.
+
+### ✅ Review checklist
+
+- [ ] README stays accurate after adding badges/media/animation
+- [ ] No fake screenshots, recordings, CI status, license, or install commands
+- [ ] Real photos/videos are committed in-repo and linked with working relative paths
+- [ ] Animated SVG is valid XML and respects `prefers-reduced-motion`
+- [ ] `git diff --check` is clean
+<!-- readme-detail:end -->
